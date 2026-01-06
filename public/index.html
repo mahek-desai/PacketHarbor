@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Application Layer - Input</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="bg">
+  <header class="topbar">
+    <div class="brand">Application Layer • Input</div>
+  </header>
+  <main class="shell">
+    <section class="card">
+      <h1>Compose or Upload</h1>
+      <p class="muted">Provide sender/receiver and a message or file. We will save a structured envelope to the outbox.</p>
+      <form id="app-form" class="grid">
+        <div class="row">
+          <label>Sender
+            <input name="sender" id="sender" required placeholder="student1@app" />
+          </label>
+          <label>Receiver
+            <input name="receiver" id="receiver" required placeholder="presentation" />
+          </label>
+        </div>
+
+        <label>Message
+          <textarea id="message" name="message" rows="4" placeholder="Type your message (optional)"></textarea>
+          <div class="helper"><span id="count">0</span> characters</div>
+        </label>
+
+        <div class="dropzone" id="dropzone">
+          <div class="dz-inner">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M12 5v14m-7-7h14" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/></svg>
+            <div><strong>Drag & drop</strong> a file here or <span class="link" id="pick">browse</span></div>
+            <div class="muted small" id="fileInfo">No file selected</div>
+          </div>
+          <input type="file" id="file" name="file" hidden />
+        </div>
+
+        <div class="row">
+          <label>Preferred Format
+            <select id="format" name="format">
+              <option value="json" selected>json</option>
+              <option value="xml">xml</option>
+            </select>
+          </label>
+        </div>
+
+        <button type="submit" class="primary">Save to Outbox</button>
+        <div id="status" class="status" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+  <footer class="footer">Outbox directory: <code>outbox/</code></footer>
+  <script src="/main.js"></script>
+</body>
+</html>
