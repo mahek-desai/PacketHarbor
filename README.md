@@ -1,4 +1,4 @@
-# Application Layer - UI Only (Student 1)
+# Application Layer 
 
 This project provides a minimal browser UI to enter a message or upload a file. On submit, an envelope JSON is written to `outbox/` for teammates to consume.
 
